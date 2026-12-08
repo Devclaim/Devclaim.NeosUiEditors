@@ -36,7 +36,7 @@ export const OcurrenceEditor = ({ options, changed, reset }: OccurenceEditorProp
 				<RepeatEditor />
 			</Section>
 			{occurence.recurrenceRule && (
-				<Section title={t('editor.ends', 'Ends')} changed={changed.ends} resetLabel={resetLabel} onReset={() => reset('ends')}>
+				<Section title={t('editor.ends', 'Repetition ends')} changed={changed.ends} resetLabel={resetLabel} onReset={() => reset('ends')}>
 					<EndsEditor />
 				</Section>
 			)}

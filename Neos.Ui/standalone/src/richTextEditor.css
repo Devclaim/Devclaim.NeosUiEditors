@@ -1,0 +1,203 @@
+/* CKEditor in the colours of the Neos backend (dark, the blue of Neos), on a muted field without a border */
+.devclaim-rich-text {
+	--ck-color-base-background: #262626;
+	--ck-color-base-foreground: #2b2b2b;
+	--ck-color-base-border: transparent;
+	--ck-color-base-text: #e8e8e8;
+	--ck-color-focus-border: #00adee;
+	--ck-color-text: #e8e8e8;
+	--ck-color-toolbar-background: #262626;
+	--ck-color-toolbar-border: transparent;
+	--ck-color-button-default-background: transparent;
+	--ck-color-button-default-hover-background: #333;
+	--ck-color-button-on-background: #0077a8;
+	--ck-color-button-on-hover-background: #0088c0;
+	--ck-color-button-on-color: #fff;
+	--ck-color-dropdown-panel-background: #262626;
+	--ck-color-dropdown-panel-border: transparent;
+	--ck-color-list-background: #262626;
+	--ck-color-list-button-hover-background: #333;
+	--ck-color-list-button-on-background: #0077a8;
+	--ck-color-list-button-on-text: #fff;
+	--ck-color-input-background: #1d1d1d;
+	--ck-color-input-border: transparent;
+	--ck-color-input-text: #e8e8e8;
+	--ck-color-panel-background: #262626;
+	--ck-color-panel-border: transparent;
+	--ck-color-link-default: #00adee;
+	--ck-color-engine-placeholder-text: #a8a8a8;
+	--ck-border-radius: 4px;
+	--ck-font-face: inherit;
+	--ck-font-size-base: 14px;
+	color-scheme: dark;
+}
+
+.devclaim-rich-text .ck.ck-editor__main > .ck-editor__editable {
+	min-height: 140px;
+	padding: 4px 10px;
+	background: #262626;
+	color: #e8e8e8;
+	font-size: 15px;
+}
+
+.devclaim-rich-text .ck.ck-editor__main > .ck-editor__editable,
+.devclaim-rich-text .ck.ck-editor__main > .ck-editor__editable.ck-focused {
+	border-color: transparent;
+	box-shadow: none;
+	outline: none;
+}
+
+/* focused: lighter, no ring, as the fields and the search of the backend */
+.devclaim-rich-text .ck.ck-editor__main > .ck-editor__editable.ck-focused {
+	background: #3f3f3f;
+}
+
+/* the link balloon lives at the end of the body: the same colours there */
+.ck.ck-body-wrapper {
+	--ck-color-base-foreground: #2b2b2b;
+	--ck-color-toolbar-background: #262626;
+	--ck-color-toolbar-border: transparent;
+	--ck-color-button-default-background: transparent;
+	--ck-color-button-on-background: #0077a8;
+	--ck-color-button-on-hover-background: #0088c0;
+	--ck-color-button-on-color: #fff;
+	--ck-color-dropdown-panel-background: #262626;
+	--ck-color-dropdown-panel-border: transparent;
+	--ck-color-list-background: #262626;
+	--ck-color-list-button-hover-background: #333;
+	--ck-color-list-button-on-background: #0077a8;
+	--ck-color-list-button-on-text: #fff;
+	--ck-color-base-text: #e8e8e8;
+	--ck-font-face: 'Noto Sans', sans-serif;
+	--ck-font-size-base: 13px;
+	--ck-color-base-background: #262626;
+	--ck-color-base-border: transparent;
+	--ck-color-text: #e8e8e8;
+	--ck-color-panel-background: #262626;
+	--ck-color-panel-border: #444;
+	--ck-color-input-background: #1d1d1d;
+	--ck-color-input-border: #444;
+	--ck-color-input-text: #e8e8e8;
+	--ck-color-button-default-hover-background: #333;
+	--ck-color-link-default: #00adee;
+	color-scheme: dark;
+}
+
+/* hidden as in the Neos UI (its Host.css): the badge of the GPL licence */
+.ck-powered-by-balloon {
+	display: none !important;
+}
+
+/* the buttons of the toolbar, its dropdowns and the link balloon */
+.devclaim-rich-text .ck.ck-button:not(.ck-disabled),
+.devclaim-rich-text .ck.ck-dropdown__button:not(.ck-disabled),
+.ck.ck-body-wrapper .ck.ck-button:not(.ck-disabled) {
+	cursor: pointer;
+}
+
+/*
+ * Focus as in the backend: no ring when the mouse opens or clicks something (CKEditor focuses the first entry of an
+ * opened list, also for the mouse; the browser does not count that as visible focus), a blue ring for the keyboard;
+ * fields (the address of a link) lighter instead of a ring, as the other fields
+ */
+.devclaim-rich-text,
+.ck.ck-body-wrapper {
+	--ck-focus-ring: 1px solid transparent;
+	--ck-focus-outer-shadow: none;
+	--ck-inner-shadow: none;
+}
+
+.devclaim-rich-text .ck.ck-button:focus:not(:focus-visible),
+.ck.ck-body-wrapper .ck.ck-button:focus:not(:focus-visible) {
+	border-color: transparent;
+	box-shadow: none;
+}
+
+.devclaim-rich-text .ck.ck-button:focus-visible,
+.ck.ck-body-wrapper .ck.ck-button:focus-visible {
+	border-color: transparent;
+	box-shadow: inset 0 0 0 2px #00adee;
+}
+
+.ck.ck-body-wrapper .ck.ck-input:focus,
+.devclaim-rich-text .ck.ck-input:focus {
+	border-color: transparent;
+	box-shadow: none;
+	background: #3f3f3f;
+}
+
+/*
+ * The formatting in the text: the backend page resets headings, lists, bold and links (its own CSS reaches the editor,
+ * which has to be in the document), so the editor shows them itself, like the inline editing of the Neos UI does on
+ * the page. Two classes more than the reset of the backend.
+ */
+.devclaim-rich-text .ck.ck-content p,
+.devclaim-rich-text .ck.ck-content ul,
+.devclaim-rich-text .ck.ck-content ol {
+	margin: 0 0 0.75em;
+}
+
+.devclaim-rich-text .ck.ck-content :is(h1, h2, h3, h4, h5, h6) {
+	margin: 0.9em 0 0.4em;
+	color: #fff;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.devclaim-rich-text .ck.ck-content > :first-child {
+	margin-top: 0;
+}
+
+.devclaim-rich-text .ck.ck-content h1 { font-size: 1.75em; }
+.devclaim-rich-text .ck.ck-content h2 { font-size: 1.5em; }
+.devclaim-rich-text .ck.ck-content h3 { font-size: 1.3em; }
+.devclaim-rich-text .ck.ck-content h4 { font-size: 1.12em; }
+.devclaim-rich-text .ck.ck-content h5,
+.devclaim-rich-text .ck.ck-content h6 { font-size: 1em; }
+
+.devclaim-rich-text .ck.ck-content :is(strong, b) {
+	font-weight: 700;
+}
+
+.devclaim-rich-text .ck.ck-content :is(em, i) {
+	font-style: italic;
+}
+
+.devclaim-rich-text .ck.ck-content u {
+	text-decoration: underline;
+}
+
+.devclaim-rich-text .ck.ck-content sub,
+.devclaim-rich-text .ck.ck-content sup {
+	font-size: 0.75em;
+	line-height: 0;
+}
+
+.devclaim-rich-text .ck.ck-content sub { vertical-align: sub; }
+.devclaim-rich-text .ck.ck-content sup { vertical-align: super; }
+
+.devclaim-rich-text .ck.ck-content ul,
+.devclaim-rich-text .ck.ck-content ol {
+	padding-left: 1.5em;
+}
+
+/* on the items too: the reset of the backend takes the markers off them */
+.devclaim-rich-text .ck.ck-content ul,
+.devclaim-rich-text .ck.ck-content ul > li { list-style: disc outside; }
+.devclaim-rich-text .ck.ck-content ol,
+.devclaim-rich-text .ck.ck-content ol > li { list-style: decimal outside; }
+
+.devclaim-rich-text .ck.ck-content li::marker {
+	color: inherit;
+	content: normal;
+}
+
+.devclaim-rich-text .ck.ck-content li {
+	display: list-item;
+	margin: 0.2em 0;
+}
+
+.devclaim-rich-text .ck.ck-content a {
+	color: #00adee;
+	text-decoration: underline;
+}

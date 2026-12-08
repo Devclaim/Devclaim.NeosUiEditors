@@ -389,8 +389,8 @@
                 <target state="translated">Letzten</target>
             </trans-unit>
             <trans-unit id="editor.ends" xml:space="preserve" approved="yes">
-                <source>Ends</source>
-                <target state="translated">Endet</target>
+                <source>Repetition ends</source>
+                <target state="translated">Wiederholung endet</target>
             </trans-unit>
             <trans-unit id="editor.ends.until" xml:space="preserve" approved="yes">
                 <source>On date</source>

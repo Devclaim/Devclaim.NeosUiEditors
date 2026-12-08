@@ -33,6 +33,33 @@ properties:
 
 The texts are in `Resources/Private/Translations/{de,en}/` (`OccurrenceEditor.xlf`, `NumberEditor.xlf`).
 
+## Outside of the Neos UI
+
+The OccurrenceEditor also runs in other apps of the backend (e.g. the forms of Devclaim.NeosModeration): the same
+editor and value, as an ES module with its own React, `Resources/Public/JavaScript/Standalone/OccurrenceEditor.js`
+(`Neos.Ui/standalone`). The date picker of the Neos UI is replaced there by the date inputs of the browser; the texts
+come from the XLF files. It renders into a shadow root of its own, so the styles of the page around it (e.g. those of
+a backend module for inputs and buttons) do not reach it.
+
+```js
+const { mount } = await import('/_Resources/Static/Packages/Devclaim.NeosUiEditors/JavaScript/Standalone/OccurrenceEditor.js')
+const editor = mount(element, { value, onChange, language: 'de', styleTarget }) // styleTarget: where its styles go
+editor.update(value)
+editor.unmount()
+```
+
+So does the rich-text editor of the inline editing: CKEditor 5 (the major version of the Neos UI, `licenseKey: 'GPL'`),
+`Resources/Public/JavaScript/Standalone/RichTextEditor.js`, configured from the `ui.inline.editorOptions` of a property
+(`formatting`: strong, em, underline, sub, sup, h1–h6, ul, ol, a, removeFormat; `linking`: targetBlank, relNofollow;
+`placeholder`), with the toolbar of CKEditor above the text instead of the one of the Neos UI. Its value is the markup.
+CKEditor needs the selection of the document: its element must not be inside a shadow root. Its styles go into the
+head of the page, its link balloon to the end of the body.
+
+```js
+const { mount } = await import('/_Resources/Static/Packages/Devclaim.NeosUiEditors/JavaScript/Standalone/RichTextEditor.js')
+const editor = mount(element, { value, onChange, language: 'de', options: editorOptions })
+```
+
 ## Development
 
 The editors are a yarn project (`package.json`, workspaces in `Neos.Ui/*`); the occurrence editor is taken from

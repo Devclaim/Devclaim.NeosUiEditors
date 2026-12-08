@@ -299,7 +299,7 @@
                 <source>Last</source>
             </trans-unit>
             <trans-unit id="editor.ends" xml:space="preserve" approved="yes">
-                <source>Ends</source>
+                <source>Repetition ends</source>
             </trans-unit>
             <trans-unit id="editor.ends.until" xml:space="preserve" approved="yes">
                 <source>On date</source>

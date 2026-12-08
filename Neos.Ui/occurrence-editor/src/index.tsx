@@ -6,8 +6,7 @@ import { IGlobalRegistry, NeosContext } from '@devclaim/neos-ui-editors-neos-bri
 import { OcurrenceEditor } from './editors/OccurenceEditor'
 import { OccurenceProvider } from './context/OccurenceContext'
 import { OccurenceCommitObject, OccurenceState } from './types'
-import { serializeExdatesToString, serializeRdatesToString } from './utils/iCalDateHelpers'
-import { formatICalDate, formatICalDuration } from './utils/iCalDateHelpers'
+import { toCommitObject } from './utils/commit'
 import { changedSections, OccurenceSection, resetSection } from './utils/changes'
 import _ from 'lodash'
 
@@ -37,21 +36,10 @@ export function registerOccurenceEditor(globalRegistry: IGlobalRegistry): void {
 			const changed = changedSections(value, highlight ? applied : undefined)
 
 			const handleCommit = (occurence: OccurenceState) => {
-				if (!occurence.startDate) {
+				const occurenceCommit = toCommitObject(occurence)
+				if (!occurenceCommit) {
 					commit(value)
 					return
-				}
-
-				const occurenceCommit: OccurenceCommitObject = {
-					startDate: formatICalDate(occurence.startDate),
-					endDate: occurence.endDate ? formatICalDate(occurence.endDate) : null,
-					recurrenceRule: occurence.recurrenceRule?.toString() ?? null,
-					recurrenceDateTimes: serializeRdatesToString(occurence.recurrenceDateTimes),
-					exceptionDateTimes: serializeExdatesToString(occurence.exceptionDateTimes),
-					duration:
-						occurence.durationCount && occurence.durationUnit
-							? formatICalDuration(occurence.durationCount, occurence.durationUnit)
-							: null,
 				}
 
 				if (!_.isEqual(value, occurenceCommit)) {

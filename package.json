@@ -6,7 +6,7 @@
 		"Neos.Ui/*"
 	],
 	"scripts": {
-		"build": "yarn workspace @devclaim/neos-ui-editors-plugin run build",
+		"build": "yarn workspace @devclaim/neos-ui-editors-plugin run build && yarn workspace @devclaim/neos-ui-editors-standalone run build",
 		"watch": "yarn workspace @devclaim/neos-ui-editors-plugin run watch"
 	},
 	"devDependencies": {
